@@ -1,0 +1,12 @@
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+edr_target/
+
+# Credentials (CRITICAL)
+profiles.yml
+*.env
+
+# OS generated files
+.DS_Store

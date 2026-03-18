@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: bronze_crm_cust_info
+    description: "Raw customer information ingested from the CRM source system."
+    columns:
+      - name: cst_id
+        description: "Unique customer identifier"
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        description: "Source system identifier"
+        data_tests:
+          - not_null
+      - name: dw_inserted_at
+        description: "Audit timestamp of when the record was loaded"
+        data_tests:
+          - not_null
+
+  - name: bronze_crm_prd_info
+    description: "Raw product information ingested from the CRM source system."
+    columns:
+      - name: prd_id
+        description: "Product identifier"
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+
+  - name: bronze_crm_sales_details
+    description: "Raw sales transaction data ingested from the CRM source system."
+    columns:
+      - name: sls_ord_num
+        description: "Order number"
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+
+  - name: bronze_erp_cust_az12
+    description: "Raw customer demographic data ingested from the ERP source system (CUST_AZ12)."
+    columns:
+      - name: cid
+        description: "Customer identifier"
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+
+  - name: bronze_erp_loc_a101
+    description: "Raw customer location data ingested from the ERP source system (LOC_A101)."
+    columns:
+      - name: cid
+        description: "Customer identifier"
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+
+  - name: bronze_erp_px_cat_g1v2
+    description: "Raw product category data ingested from the ERP source system (PX_CAT_G1V2)."
+    columns:
+      - name: id
+        description: "Product category identifier"
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null

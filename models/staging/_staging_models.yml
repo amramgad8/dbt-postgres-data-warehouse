@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: stg_crm_cust_info
+    description: "Standardized CRM customer records. One row per customer_id after filtering nulls."
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier (cst_id from CRM)"
+        data_tests:
+          - not_null
+      - name: customer_number
+        description: "Business customer key (cst_key from CRM)"
+        data_tests:
+          - not_null
+      - name: first_name
+        data_tests:
+          - not_null
+      - name: last_name
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['CRM']
+      - name: dw_inserted_at
+        data_tests:
+          - not_null
+
+  - name: stg_crm_prd_info
+    description: "Standardized CRM product records with normalized column names and types."
+    columns:
+      - name: product_id
+        description: "Product identifier"
+        data_tests:
+          - not_null
+      - name: product_key
+        data_tests:
+          - not_null
+      - name: product_name
+        data_tests:
+          - not_null
+      - name: product_cost
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+
+  - name: stg_crm_sales_details
+    description: "Standardized CRM sales transactions. Date integers are preserved for silver-layer parsing."
+    columns:
+      - name: order_number
+        description: "Sales order number"
+        data_tests:
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: product_key
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+
+  - name: stg_erp_cust_az12
+    description: "Standardized ERP customer demographics from CUST_AZ12."
+    columns:
+      - name: customer_id
+        description: "Customer identifier (CID from ERP)"
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['ERP']
+
+  - name: stg_erp_loc_a101
+    description: "Standardized ERP customer location data from LOC_A101."
+    columns:
+      - name: customer_id
+        description: "Customer identifier (CID from ERP)"
+        data_tests:
+          - not_null
+      - name: dw_source_system
+        data_tests:
+          - not_null
+
+  - name: stg_erp_px_cat_g1v2
+    description: "Standardized ERP product category data from PX_CAT_G1V2."
+    columns:
+      - name: category_id
+        description: "Product category identifier (ID from ERP)"
+        data_tests:
+          - not_null
+          - unique
+      - name: dw_source_system
+        data_tests:
+          - not_null

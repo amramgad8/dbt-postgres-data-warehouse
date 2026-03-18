@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: slv_crm_cust_info
+    description: >
+      Cleansed CRM customer records. Deduplicated by customer_id (most recent record per customer).
+      Gender and marital status codes resolved to human-readable values.
+    columns:
+      - name: customer_id
+        description: "Primary customer identifier"
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_number
+        description: "Business key used for cross-system joins"
+        data_tests:
+          - not_null
+      - name: gender
+        description: "Normalized gender: Male, Female, or n/a"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Male', 'Female', 'n/a']
+      - name: marital_status
+        description: "Normalized marital status: Single, Married, or n/a"
+        data_tests:
+          - accepted_values:
+              values: ['Single', 'Married', 'n/a']
+      - name: dbt_invocation_id
+        data_tests:
+          - not_null
+
+  - name: slv_crm_prd_info
+    description: >
+      Cleansed CRM product records. Category ID extracted from product_key.
+      Product line codes mapped to full names. End date derived via LEAD() window function.
+    columns:
+      - name: product_id
+        description: "Product identifier"
+        data_tests:
+          - not_null
+      - name: cat_id
+        description: "Category ID extracted from the product_key prefix"
+        data_tests:
+          - not_null
+      - name: product_line
+        description: "Normalized product line: Mountain, Road, Other Sales, Touring, or n/a"
+        data_tests:
+          - accepted_values:
+              values: ['Mountain', 'Road', 'Other Sales', 'Touring', 'n/a']
+      - name: dbt_invocation_id
+        data_tests:
+          - not_null
+
+  - name: slv_crm_sales_details
+    description: >
+      Cleansed CRM sales transactions. Integer dates (YYYYMMDD) converted to DATE.
+      Sales amount validated against quantity * price and recalculated where inconsistent.
+    columns:
+      - name: order_number
+        description: "Sales order number"
+        data_tests:
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: product_key
+        data_tests:
+          - not_null
+      - name: quantity
+        data_tests:
+          - not_null
+      - name: dbt_invocation_id
+        data_tests:
+          - not_null
+
+  - name: slv_erp_cust_az12
+    description: >
+      Cleansed ERP customer demographics. 'NAS' prefix removed from CIDs.
+      Future birth dates nulled out. Gender codes normalized.
+    columns:
+      - name: customer_id
+        description: "Customer identifier (NAS prefix stripped)"
+        data_tests:
+          - not_null
+      - name: gender
+        description: "Normalized gender: Male, Female, or n/a"
+        data_tests:
+          - accepted_values:
+              values: ['Male', 'Female', 'n/a']
+      - name: dbt_invocation_id
+        data_tests:
+          - not_null
+
+  - name: slv_erp_loc_a101
+    description: >
+      Cleansed ERP location data. Dashes removed from CID. Country codes mapped to full names.
+    columns:
+      - name: customer_id
+        description: "Customer identifier (dashes removed for join compatibility)"
+        data_tests:
+          - not_null
+      - name: country
+        description: "Full country name"
+        data_tests:
+          - not_null
+      - name: dbt_invocation_id
+        data_tests:
+          - not_null
+
+  - name: slv_erp_px_cat_g1v2
+    description: "Cleansed ERP product category data. Pass-through with audit columns."
+    columns:
+      - name: category_id
+        description: "Product category identifier"
+        data_tests:
+          - not_null
+          - unique
+      - name: category
+        data_tests:
+          - not_null
+      - name: dbt_invocation_id
+        data_tests:
+          - not_null

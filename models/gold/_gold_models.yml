@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: >
+      Customer dimension integrating CRM and ERP sources. Contains one row per customer
+      with full demographic and geographic attributes. Surrogate key: customer_key.
+    columns:
+      - name: customer_key
+        description: "Surrogate key (generated via ROW_NUMBER)"
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "Source CRM customer identifier"
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_number
+        description: "Business customer key used for cross-system joins"
+        data_tests:
+          - not_null
+      - name: first_name
+        data_tests:
+          - not_null
+      - name: last_name
+        data_tests:
+          - not_null
+      - name: gender
+        data_tests:
+          - accepted_values:
+              values: ['Male', 'Female', 'n/a']
+      - name: country
+        data_tests:
+          - not_null
+
+  - name: dim_products
+    description: >
+      Product dimension combining CRM product attributes with ERP category classifications.
+      Filters to current product records only (end_date IS NULL). Surrogate key: product_key.
+    columns:
+      - name: product_key
+        description: "Surrogate key (generated via ROW_NUMBER)"
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        description: "Source CRM product identifier"
+        data_tests:
+          - not_null
+      - name: product_name
+        data_tests:
+          - not_null
+      - name: cost
+        data_tests:
+          - not_null
+      - name: product_line
+        data_tests:
+          - accepted_values:
+              values: ['Mountain', 'Road', 'Other Sales', 'Touring', 'n/a']
+
+  - name: dim_locations
+    description: >
+      Geographic dimension providing distinct country values for BI filtering.
+      Derived from ERP location data. Surrogate key: location_key.
+    columns:
+      - name: location_key
+        description: "Surrogate key (generated via ROW_NUMBER)"
+        data_tests:
+          - not_null
+          - unique
+      - name: country
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fact_sales
+    description: >
+      Central fact table for the Star Schema. Grain: one row per sales order line.
+      References dim_customers and dim_products surrogate keys.
+    columns:
+      - name: order_number
+        description: "Sales order number"
+        data_tests:
+          - not_null
+      - name: product_key
+        description: "Foreign key to dim_products"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_key
+      - name: customer_key
+        description: "Foreign key to dim_customers"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_key
+      - name: sales_amount
+        description: "Total sales value for the order line"
+        data_tests:
+          - not_null
+      - name: quantity
+        description: "Units sold"
+        data_tests:
+          - not_null
+      - name: unit_price
+        description: "Unit price of the product"
+        data_tests:
+          - not_null
