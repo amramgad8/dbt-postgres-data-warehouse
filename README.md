@@ -1,6 +1,13 @@
-# CRM & ERP Data Warehouse
+<div align="center">
 
-**PostgreSQL · dbt Core · Medallion Architecture · Dimensional Modeling**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/header-dark.svg">
+  <img src=".github/readme/header-light.svg" width="100%" alt="Project header">
+</picture>
+
+<sub><a href="#business-objective">Objective</a> · <a href="#architecture">Architecture</a> · <a href="#implemented-components">Components</a> · <a href="#repository-structure">Structure</a> · <a href="#run-locally">Run locally</a> · <a href="#design-documentation">Docs</a></sub>
+
+</div>
 
 An analytics engineering project that integrates customer, product and sales information from CRM and ERP sources into a layered PostgreSQL warehouse. The repository includes transformation models, historical snapshots, data quality tests and business/technical design documentation.
 
